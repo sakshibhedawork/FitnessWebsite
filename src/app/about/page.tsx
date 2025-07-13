@@ -1,34 +1,39 @@
-import { Award, Users, Clock, Target, Heart, Shield } from 'lucide-react';
+import { Award, Users, Heart, Shield } from 'lucide-react';
+import Image from 'next/image';
 
 export default function About() {
   const values = [
     {
       icon: <Heart size={48} />,
-      title: "Passion",
-      description: "We're passionate about helping you achieve your fitness goals and live your best life."
+      title: 'Passion',
+      description:
+        'We&apos;re passionate about helping you achieve your fitness goals and live your best life.',
     },
     {
       icon: <Users size={48} />,
-      title: "Community",
-      description: "Building a supportive community where everyone feels welcome and motivated to succeed."
+      title: 'Community',
+      description:
+        'Building a supportive community where everyone feels welcome and motivated to succeed.',
     },
     {
       icon: <Award size={48} />,
-      title: "Excellence",
-      description: "Committed to providing the highest quality equipment, training, and customer service."
+      title: 'Excellence',
+      description:
+        'Committed to providing the highest quality equipment, training, and customer service.',
     },
     {
       icon: <Shield size={48} />,
-      title: "Safety",
-      description: "Your safety is our priority with clean facilities and proper equipment maintenance."
-    }
+      title: 'Safety',
+      description:
+        'Your safety is our priority with clean facilities and proper equipment maintenance.',
+    },
   ];
 
   const stats = [
-    { number: "2018", label: "Founded" },
-    { number: "500+", label: "Members" },
-    { number: "10,000+", label: "Classes Completed" },
-    { number: "15+", label: "Expert Trainers" }
+    { number: '2018', label: 'Founded' },
+    { number: '500+', label: 'Members' },
+    { number: '10,000+', label: 'Classes Completed' },
+    { number: '15+', label: 'Expert Trainers' },
   ];
 
   return (
@@ -40,7 +45,7 @@ export default function About() {
             About <span className="text-red-500">FitnessPro</span>
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
-            More than just a gym - we're your partners in building a healthier, stronger, and more confident you.
+            More than just a gym - we&apos;re your partners in building a healthier, stronger, and more confident you.
           </p>
         </div>
       </section>
@@ -53,26 +58,22 @@ export default function About() {
               <h2 className="text-4xl font-bold text-black mb-6">Our Story</h2>
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
-                  Founded in 2018, FitnessPro began with a simple vision: to create a fitness community 
-                  where everyone feels welcome, supported, and empowered to achieve their goals.
+                  Founded in 2018, FitnessPro began with a simple vision: to create a fitness community where everyone feels welcome, supported, and empowered to achieve their goals.
                 </p>
                 <p>
-                  What started as a small neighborhood gym has grown into a premier fitness destination, 
-                  but we've never forgotten our roots. We believe that fitness is not just about physical 
-                  transformation—it's about building confidence, forming lasting friendships, and creating 
-                  positive habits that extend far beyond the gym walls.
+                  What started as a small neighborhood gym has grown into a premier fitness destination, but we&apos;ve never forgotten our roots. We believe that fitness is not just about physical transformation—it&apos;s about building confidence, forming lasting friendships, and creating positive habits that extend far beyond the gym walls.
                 </p>
                 <p>
-                  Today, we're proud to serve over 500 members with state-of-the-art equipment, 
-                  expert trainers, and a community that celebrates every victory, no matter how big or small.
+                  Today, we&apos;re proud to serve over 500 members with state-of-the-art equipment, expert trainers, and a community that celebrates every victory, no matter how big or small.
                 </p>
               </div>
             </div>
-            <div className="relative">
-              <img 
+            <div className="relative w-full h-80">
+              <Image
                 src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
                 alt="Gym interior"
-                className="rounded-lg shadow-xl"
+                className="rounded-lg shadow-xl object-cover"
+                fill
               />
             </div>
           </div>
@@ -84,10 +85,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 text-center">
           <h2 className="text-4xl font-bold text-black mb-8">Our Mission</h2>
           <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            To provide an inclusive, supportive environment where individuals of all fitness levels 
-            can access world-class facilities, expert guidance, and a motivating community to achieve 
-            their health and wellness goals. We're committed to making fitness accessible, enjoyable, 
-            and sustainable for everyone.
+            To provide an inclusive, supportive environment where individuals of all fitness levels can access world-class facilities, expert guidance, and a motivating community to achieve their health and wellness goals. We&apos;re committed to making fitness accessible, enjoyable, and sustainable for everyone.
           </p>
         </div>
       </section>
@@ -143,47 +141,45 @@ export default function About() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center group">
-              <img 
-                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
-                alt="CEO"
-                className="w-48 h-48 rounded-full mx-auto mb-6 object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <h3 className="text-xl font-bold text-black mb-2">Alex Johnson</h3>
-              <p className="text-red-500 font-semibold mb-4">CEO & Founder</p>
-              <p className="text-gray-600">
-                Former competitive athlete with 15+ years in fitness industry. 
-                Passionate about creating inclusive fitness communities.
-              </p>
-            </div>
-
-            <div className="text-center group">
-              <img 
-                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
-                alt="Head of Training"
-                className="w-48 h-48 rounded-full mx-auto mb-6 object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <h3 className="text-xl font-bold text-black mb-2">Maria Santos</h3>
-              <p className="text-red-500 font-semibold mb-4">Head of Training</p>
-              <p className="text-gray-600">
-                Master's in Exercise Science with certifications in multiple disciplines. 
-                Dedicated to trainer development and member success.
-              </p>
-            </div>
-
-            <div className="text-center group">
-              <img 
-                src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
-                alt="Operations Manager"
-                className="w-48 h-48 rounded-full mx-auto mb-6 object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <h3 className="text-xl font-bold text-black mb-2">James Chen</h3>
-              <p className="text-red-500 font-semibold mb-4">Operations Manager</p>
-              <p className="text-gray-600">
-                Ensures smooth daily operations and exceptional member experience. 
-                Background in business management and customer service excellence.
-              </p>
-            </div>
+            {[
+              {
+                name: 'Alex Johnson',
+                role: 'CEO & Founder',
+                description:
+                  'Former competitive athlete with 15+ years in fitness industry. Passionate about creating inclusive fitness communities.',
+                image:
+                  'https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+              },
+              {
+                name: 'Maria Santos',
+                role: 'Head of Training',
+                description:
+                  'Master&apos;s in Exercise Science with certifications in multiple disciplines. Dedicated to trainer development and member success.',
+                image:
+                  'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+              },
+              {
+                name: 'James Chen',
+                role: 'Operations Manager',
+                description:
+                  'Ensures smooth daily operations and exceptional member experience. Background in business management and customer service excellence.',
+                image:
+                  'https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+              },
+            ].map((leader, index) => (
+              <div key={index} className="text-center group">
+                <Image
+                  src={leader.image}
+                  alt={leader.name}
+                  width={192}
+                  height={192}
+                  className="w-48 h-48 rounded-full mx-auto mb-6 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <h3 className="text-xl font-bold text-black mb-2">{leader.name}</h3>
+                <p className="text-red-500 font-semibold mb-4">{leader.role}</p>
+                <p className="text-gray-600">{leader.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -193,8 +189,7 @@ export default function About() {
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-4xl font-bold mb-6">Ready to Join Our Community?</h2>
           <p className="text-xl text-gray-300 mb-8">
-            Experience the FitnessPro difference with our welcoming community, 
-            expert trainers, and state-of-the-art facilities.
+            Experience the FitnessPro difference with our welcoming community, expert trainers, and state-of-the-art facilities.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button className="bg-red-600 hover:bg-red-700 text-white py-3 px-8 rounded-lg font-semibold transition-colors duration-300 text-lg">

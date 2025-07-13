@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Calculator, TrendingUp, TrendingDown, Minus, Target, Activity } from 'lucide-react';
+import { Calculator, TrendingUp, TrendingDown, Target, Activity } from 'lucide-react';
 
 export default function BMICalculator() {
   const [height, setHeight] = useState('');
@@ -13,44 +13,49 @@ export default function BMICalculator() {
   const [advice, setAdvice] = useState('');
   const [isCalculated, setIsCalculated] = useState(false);
 
-  const calculateBMI = () => {
-    if (!height || !weight) return;
+  useEffect(() => {
+    const calculateBMI = () => {
+      if (!height || !weight) return;
 
-    let heightInMeters: number;
-    let weightInKg: number;
+      let heightInMeters: number;
+      let weightInKg: number;
 
-    if (unit === 'metric') {
-      heightInMeters = parseFloat(height) / 100; // cm to meters
-      weightInKg = parseFloat(weight);
-    } else {
-      // Imperial: height in inches, weight in pounds
-      heightInMeters = (parseFloat(height) * 2.54) / 100; // inches to meters
-      weightInKg = parseFloat(weight) * 0.453592; // pounds to kg
+      if (unit === 'metric') {
+        heightInMeters = parseFloat(height) / 100; // cm to meters
+        weightInKg = parseFloat(weight);
+      } else {
+        // Imperial: height in inches, weight in pounds
+        heightInMeters = (parseFloat(height) * 2.54) / 100; // inches to meters
+        weightInKg = parseFloat(weight) * 0.453592; // pounds to kg
+      }
+
+      const bmiValue = weightInKg / (heightInMeters * heightInMeters);
+      setBmi(parseFloat(bmiValue.toFixed(1)));
+      setIsCalculated(true);
+
+      // Determine status and advice
+      if (bmiValue < 18.5) {
+        setStatus('Underweight');
+        setStatusColor('text-blue-600 bg-blue-100');
+        setAdvice('Consider gaining weight through a balanced diet and strength training. Consult with our nutrition coach for a personalized plan.');
+      } else if (bmiValue >= 18.5 && bmiValue < 25) {
+        setStatus('Normal Weight');
+        setStatusColor('text-green-600 bg-green-100');
+        setAdvice('Great! You\'re in the healthy weight range. Maintain your current lifestyle with regular exercise and balanced nutrition.');
+      } else if (bmiValue >= 25 && bmiValue < 30) {
+        setStatus('Overweight');
+        setStatusColor('text-yellow-600 bg-yellow-100');
+        setAdvice('Consider a structured fitness plan combining cardio and strength training. Our trainers can help you reach your ideal weight.');
+      } else {
+        setStatus('Obese');
+        setStatusColor('text-red-600 bg-red-100');
+        setAdvice('We recommend consulting with our health professionals for a comprehensive weight management program tailored to your needs.');
+      }
+    };
+    if (height && weight) {
+      calculateBMI();
     }
-
-    const bmiValue = weightInKg / (heightInMeters * heightInMeters);
-    setBmi(parseFloat(bmiValue.toFixed(1)));
-    setIsCalculated(true);
-
-    // Determine status and advice
-    if (bmiValue < 18.5) {
-      setStatus('Underweight');
-      setStatusColor('text-blue-600 bg-blue-100');
-      setAdvice('Consider gaining weight through a balanced diet and strength training. Consult with our nutrition coach for a personalized plan.');
-    } else if (bmiValue >= 18.5 && bmiValue < 25) {
-      setStatus('Normal Weight');
-      setStatusColor('text-green-600 bg-green-100');
-      setAdvice('Great! You\'re in the healthy weight range. Maintain your current lifestyle with regular exercise and balanced nutrition.');
-    } else if (bmiValue >= 25 && bmiValue < 30) {
-      setStatus('Overweight');
-      setStatusColor('text-yellow-600 bg-yellow-100');
-      setAdvice('Consider a structured fitness plan combining cardio and strength training. Our trainers can help you reach your ideal weight.');
-    } else {
-      setStatus('Obese');
-      setStatusColor('text-red-600 bg-red-100');
-      setAdvice('We recommend consulting with our health professionals for a comprehensive weight management program tailored to your needs.');
-    }
-  };
+  }, [height, weight, unit]);
 
   const resetCalculator = () => {
     setHeight('');
@@ -85,12 +90,6 @@ export default function BMICalculator() {
     const position = ((bmi - minBMI) / (maxBMI - minBMI)) * 100;
     return Math.max(0, Math.min(100, position));
   };
-
-  useEffect(() => {
-    if (height && weight) {
-      calculateBMI();
-    }
-  }, [height, weight, unit]);
 
   return (
     <section className="py-20 bg-gradient-to-br from-gray-900 via-black to-gray-800">

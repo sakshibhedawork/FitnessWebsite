@@ -34,7 +34,7 @@ export default function Contact() {
             Contact <span className="text-red-500">Us</span>
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
-            Get in touch with us. We're here to help you start your fitness journey.
+           {" Get in touch with us. We're here to help you start your fitness journey."}
           </p>
         </div>
       </section>
@@ -47,10 +47,11 @@ export default function Contact() {
             <div>
               <h2 className="text-4xl font-bold text-black mb-8">Get in Touch</h2>
               <p className="text-gray-600 mb-8 text-lg leading-relaxed">
-                Ready to transform your life? We'd love to hear from you! Whether you have questions 
-                about our services, want to schedule a tour, or need help choosing the right membership, 
-                our team is here to help.
-              </p>
+  &quot;Ready to transform your life? We&apos;d love to hear from you! Whether you have questions 
+  about our services, want to schedule a tour, or need help choosing the right membership, 
+  our team is here to help.&quot;
+</p>
+
 
               <div className="space-y-6">
                 <div className="flex items-start">

@@ -1,6 +1,7 @@
 'use client';
 
 import { Star, Award, Clock } from 'lucide-react';
+import Image from 'next/image';
 
 export default function Trainers() {
   const trainers = [
@@ -75,9 +76,11 @@ export default function Trainers() {
             >
               <div className="md:flex">
                 <div className="md:w-1/3">
-                  <img
+                  <Image
                     src={trainer.image}
                     alt={trainer.name}
+                    width={300}
+                    height={256}
                     className="w-full h-64 md:h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { Clock, User, MapPin, Calendar, Filter, ChevronLeft, ChevronRight, FlameIcon, HeartIcon } from 'lucide-react';
+import { Clock, User, MapPin, Calendar, Filter, FlameIcon, HeartIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export default function ClassSchedule() {

@@ -57,7 +57,7 @@ export default function Services() {
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Comprehensive fitness solutions designed to help you achieve your goals, 
-            whether you're a beginner or an experienced athlete.
+            whether you&apos;re a beginner or an experienced athlete.
           </p>
         </div>
 

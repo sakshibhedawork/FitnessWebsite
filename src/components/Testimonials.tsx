@@ -1,6 +1,7 @@
 'use client';
 
 import { Quote, Star } from 'lucide-react';
+import Image from 'next/image';
 
 export default function Testimonials() {
   const testimonials = [
@@ -68,7 +69,7 @@ export default function Testimonials() {
             Success <span className="text-red-500">Stories</span>
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Don't just take our word for it. Hear from our members who have transformed 
+            Don&apos;t just take our word for it. Hear from our members who have transformed 
             their lives and achieved their fitness goals with FitnessPro.
           </p>
         </div>
@@ -88,13 +89,15 @@ export default function Testimonials() {
               </div>
               
               <p className="text-gray-300 mb-6 leading-relaxed">
-                "{testimonial.text}"
+                &quot;{testimonial.text}&quot;
               </p>
               
               <div className="flex items-center">
-                <img
+                <Image
                   src={testimonial.image}
                   alt={testimonial.name}
+                  width={48}
+                  height={48}
                   className="w-12 h-12 rounded-full object-cover mr-4"
                 />
                 <div>
