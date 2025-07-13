@@ -30,14 +30,11 @@ export default function Trainers() {
       sessions: 950
     },
     {
+      
       id: 3,
       name: "Emily Chen",
       title: "Yoga & Wellness Coach",
-      image: "https://plus.unsplash.com/premium_photo-1665990294359-c0f5f151e8c6?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8eW9nYSUyMHRyYWluZXJ8ZW58MHx8MHx8fDA%3D",
-      specialties: ["Yoga", "Pilates", "Mindfulness"],
-      experience: "5 years",
-      certifications: ["RYT-500", "Pilates Comprehensive", "Meditation Teacher"],
-      bio: "Emily focuses on the mind-body connection, helping clients find balance through movement, breathing, and mindfulness practices.",
+      image: 'https://images.unsplash.com/photo-1635101003219-3c1d41f12f3f?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8eW9nYSUyMHRlYWluZXJ8ZW58MHx8MHx8fDA%3D',
       rating: 5.0,
       sessions: 800
     },
@@ -115,7 +112,7 @@ export default function Trainers() {
                   <div className="mb-4">
                     <p className="text-sm text-gray-400 mb-2">Specialties:</p>
                     <div className="flex flex-wrap gap-2">
-                      {trainer.specialties.map((specialty, index) => (
+                      {trainer.specialties?.map((specialty, index) => (
                         <span
                           key={index}
                           className="bg-red-600 text-white px-2 py-1 rounded text-xs"
@@ -128,7 +125,7 @@ export default function Trainers() {
                   
                   <div className="mb-6">
                     <p className="text-sm text-gray-400 mb-2">Certifications:</p>
-                    <p className="text-sm text-gray-300">{trainer.certifications.join(', ')}</p>
+                    <p className="text-sm text-gray-300">{trainer.certifications?.join(', ') || 'No certifications'}</p>
                   </div>
                   
                   <button className="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg font-semibold transition-colors duration-300">
